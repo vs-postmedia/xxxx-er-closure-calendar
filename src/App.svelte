@@ -2,88 +2,51 @@
     // COMPONENTS
     import { onMount } from 'svelte';
     import { csvParse } from 'd3-dsv';
-    import Chart from "$components/Chart.svelte";
-    import Map from "$components/Map.svelte";
-    import Select from "svelte-select"; // https://github.com/rob-balfre/svelte-select
+    import CalHeatmap from "$components/CalHeatmap.svelte";
+    import TextColumn from "$components/TextColumn.svelte";
 
     
 
-    // DATA
-    // import data from "$data/data.js";
-    import { menuItems } from "$data/menu-items";
-    const dataUrl = 'https://raw.githubusercontent.com/ajstarks/dubois-data-portraits/master/challenge/2024/challenge03/data.csv';
-    const mapDataUrl = 'https://vs-postmedia-data.sfo2.digitaloceanspaces.com/misc/mobi-top-bike-data.csv';
+    // DATA 
+    const dataUrl = 'https://vs-postmedia-data.sfo2.digitaloceanspaces.com/misc/er-closures.csv';
 
     // VARIABLES
-    let data, mapData, value;
-    const defaultSelectValue = menuItems[0].value;
-    
-    // create .env in root dir & add VITE_MAPTILER_API_KEY for Map.svelte
-    const apiKey = import.meta.env.VITE_MAPTILER_API_KEY;
-
-
-    // REACTIVE VARIABLES
-    $: value, updateData(value);
+    let data;
 
     async function fetchData(url) {
         const resp = await fetch(url);
-        const data = await resp.text();
-
-        return csvParse(data);
-    }
-
-
-    function updateData(value) {
-        if (!value || !value.value) return;
-
-        console.log(value);
+        const text = await resp.text();
+        return csvParse(text);
     }
 
     async function init() {
         // fetch remote data
         data = await fetchData(dataUrl);
-
-        // fetch map data
-        mapData = await fetchData(mapDataUrl);
-        
-        // default display selector value
-		value = defaultSelectValue;
-
-        console.log(mapData)
     }
 
     onMount(init);
 </script>
 
 <header>
-    <h1>VS SvelteKit Template</h1>
-    <p class="subhead">Visit <a href="https://kit.svelte.dev">kit.svelte.dev</a> to read the documentation</p>
+    <h1>Nearly 2,700 ER closures in three years</h1>
+    <!-- <p class="subhead">Visit <a href="https://kit.svelte.dev">kit.svelte.dev</a> to read the documentation</p> -->
 </header>
 
 <main>
-    <Select items={menuItems}
-        bind:value
-        change={updateData}
-        placeholder="Pick a city..."
-		showChevron="true"
-		listOpen={false}
-    />
-    
-    <Chart 
-        data={data}
-        value={value}
-    />
-    {#if mapData}
-        <Map
-            apiKey={apiKey}
-            data={mapData}
+    <div id="chart-container"> 
+        <!-- <TextColumn /> -->
+        <CalHeatmap 
+            data={data}
         />
-    {/if}
+    </div>
 </main>
 
 <footer>
-    <p class="note">NOTE: tk.</p>
-    <p class="source">Source:  <a href="https:vancouversun.com" target="_blank">TK</a></p>
+    <p class="note">NOTE: XXX.</p>
+    <div class="bottom-row">
+        <p class="source">Source: B.C. Ministy of Health</p>
+        <div style='width:100%!;margin-top:4px!important;text-align:right!important;'><a class='flourish-credit' href='https://public.flourish.studio/visualisation/20405301/?utm_source=embed&utm_campaign=visualisation/20405301' target='_top' style='text-decoration:none!important'><img alt='Made with Flourish' src='https://public.flourish.studio/resources/made_with_flourish.svg' style='width:105px!important;height:16px!important;border:none!important;margin:0!important;'></a></div>
+    </div>
 </footer>
   
 <style>
@@ -96,28 +59,16 @@
 		margin-bottom: 2rem;
 	}
 	header > h1 {
+        line-height: 1.3;
 		text-align: center;
 	}
-	header .subhead {
-		margin: 0 auto;
-		max-width: 525px;
-		text-align: center;
-	}
+    footer .bottom-row {
+        display: flex;
+        justify-content: space-between;
+    }
 
-    /* COMBOBOX SELECTOR */
-  	:global(.svelte-select) {
-		margin: 1rem auto !important;
-		max-width: 250px;
-  	}
-  	:global(input:focus) {
-		outline: none;
-  	}
-
-	:global(
-		.svelte-select .selected-item,
-		.svelte-select .item,
-		.svelte-select input
-	) {
-		font-family: 'BentonSansCond-Regular', sans;
-	}
+    #chart-container {
+        display: flex;
+        justify-content: space-between;
+    }
 </style>
