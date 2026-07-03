@@ -3,7 +3,7 @@
     import { onMount } from 'svelte';
     import { csvParse } from 'd3-dsv';
     import CalHeatmap from "$components/CalHeatmap.svelte";
-    import TextColumn from "$components/TextColumn.svelte";
+    // import TextColumn from "$components/TextColumn.svelte";
 
     
 
