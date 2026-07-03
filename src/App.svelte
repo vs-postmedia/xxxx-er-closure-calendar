@@ -29,7 +29,7 @@
 
 <header>
     <h1>Nearly 2,700 ER closures in three years</h1>
-    <!-- <p class="subhead">Visit <a href="https://kit.svelte.dev">kit.svelte.dev</a> to read the documentation</p> -->
+    <p class="subhead">Number of temporary emergency department closures reported each day in B.C., 2023-2025</p>
 </header>
 
 <main>
